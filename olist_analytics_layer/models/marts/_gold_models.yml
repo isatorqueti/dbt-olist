@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_cliente
+    description: "Dimensão de clientes únicos (deduplicados por customer_unique_id), com localização e região derivada do estado."
+    columns:
+      - name: customer_id
+        description: "Chave única do cliente (customer_unique_id renomeado). Uma linha por cliente."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_produto
+    description: "Dimensão de produtos, com categoria traduzida para inglês (fallback para o nome original ou 'uncategorized') e um seller associado."
+    columns:
+      - name: product_id
+        description: "Chave única do produto."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_data
+    description: "Dimensão de datas gerada a partir das datas de compra distintas presentes nos pedidos."
+    columns:
+      - name: date_id
+        description: "Chave da data no formato YYYYMMDD."
+
+  - name: fato_pedidos
+    description: "Tabela fato central de pedidos, com métricas agregadas de itens, pagamentos, avaliação e prazo de entrega. Granularidade: um registro por pedido."
+    columns:
+      - name: order_id
+        description: "Chave única do pedido, granularidade da fato."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Chave estrangeira para dim_cliente."
+        tests:
+          - not_null
+      - name: date_id
+        description: "Chave estrangeira para dim_data, derivada da data de compra do pedido."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Chave estrangeira para dim_produto (produto de referência do pedido)."

@@ -1,0 +1,10 @@
+data/
+
+.venv/
+__pycache__/
+
+olist_analytics_layer/target/
+olist_analytics_layer/dbt_packages/
+olist_analytics_layer/logs/
+
+.DS_Store

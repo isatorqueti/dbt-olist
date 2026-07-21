@@ -1,0 +1,13 @@
+[project]
+name = "olist-dbt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-core>=1.11.12",
+    "dbt-postgres>=1.10.2",
+    "pandas>=3.0.3",
+    "psycopg2-binary>=2.9.12",
+    "sqlalchemy>=2.0.51",
+]

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: silver_customers
+    description: "Clientes limpos a partir da bronze: cidade normalizada em minúsculas, estado em maiúsculas. Uma linha por customer_id (ainda não deduplicado por customer_unique_id, isso só acontece na dim_cliente)."
+    columns:
+      - name: customer_id
+        description: "Chave do cliente nesta camada, associada a um pedido específico."
+
+  - name: silver_orders
+    description: "Pedidos limpos, com as colunas de data convertidas de texto para timestamp real."
+    columns:
+      - name: order_id
+        description: "Chave única do pedido."
+
+  - name: silver_order_items
+    description: "Itens de pedido limpos e tipados. Uma linha por combinação de order_id e order_item_id."
+
+  - name: silver_payments
+    description: "Pagamentos limpos e tipados. Um pedido pode ter mais de uma linha (parcelas/formas de pagamento distintas)."
+
+  - name: silver_products
+    description: "Produtos limpos e tipados."
+    columns:
+      - name: product_id
+        description: "Chave única do produto."
+
+  - name: silver_reviews
+    description: "Avaliações de pedidos, deduplicadas para manter apenas a review mais recente por order_id."
+    columns:
+      - name: order_id
+        description: "Pedido avaliado. Único na tabela após a deduplicação."
+
+  - name: silver_sellers
+    description: "Sellers limpos e padronizados, com cidade em minúsculas e estado em maiúsculas."
+    columns:
+      - name: seller_id
+        description: "Chave única do seller."
+
+  - name: silver_category_translation
+    description: "Tradução das categorias de produto de português para inglês, usada para enriquecer a dim_produto."
